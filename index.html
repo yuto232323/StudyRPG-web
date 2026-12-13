@@ -40,9 +40,9 @@
     };
     const config = {
       arguments: [],
-      dataUrl: "Build/70ba9cb59c46084d90e6413e0640a53a.data.unityweb",
+      dataUrl: "Build/16c7014e927ab64fa8708f93dc94bd5e.data.unityweb",
       frameworkUrl: "Build/60c235754f902bae55c73c5b2941c448.framework.js.unityweb",
-      codeUrl: "Build/d798ac1224e22e0ba8015e530486910a.wasm.unityweb",
+      codeUrl: "Build/a69fd49123e20ff9ea978f269ae6048e.wasm.unityweb",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "DefaultCompany",
       productName: "StudyRPG",
@@ -81,7 +81,7 @@
     window.addEventListener("resize", () => onResize(100));
     window.addEventListener("orientationchange", () => onResize(300));
     const script = document.createElement("script");
-    script.src = "Build/57215dd3310b26b824974b473492481f.loader.js";
+    script.src = "Build/a733d55f75f779e477d70d5354b1b0e0.loader.js";
     script.onerror = () => fail("loader");
     script.onload = () => createUnityInstance(canvas, config, (p) => {
       document.querySelector("#fill").style.width = 100 * p + "%";
