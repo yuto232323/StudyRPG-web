@@ -40,9 +40,9 @@
     };
     const config = {
       arguments: [],
-      dataUrl: "Build/e574e2b44a26f690e4dce913eab2e528.data.unityweb",
-      frameworkUrl: "Build/a722ece779a2b8fab7b7f1618d3de5d9.framework.js.unityweb",
-      codeUrl: "Build/f991e7f4a6aa07c0d02c13548307b79d.wasm.unityweb",
+      dataUrl: "Build/85e8d47e00d8d718a4ef14d49665bb47.data.unityweb",
+      frameworkUrl: "Build/60c235754f902bae55c73c5b2941c448.framework.js.unityweb",
+      codeUrl: "Build/047e54d052f836de7063134365daea95.wasm.unityweb",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "DefaultCompany",
       productName: "StudyRPG",
@@ -67,16 +67,28 @@
         parseFloat(s.paddingBottom) / h, parseFloat(s.paddingLeft) / w].map((n) => (n || 0).toFixed(4)).join(",");
       game.SendMessage("StudyRPG", "SetSafeArea", value);
     };
-    window.addEventListener("resize", () => setTimeout(sendSafeArea, 100));
-    window.addEventListener("orientationchange", () => setTimeout(sendSafeArea, 300));
+    // ホーム画面から開いたとき、iPhoneは100vhを時計の分だけ短くすることがあり、下に空白ができる。
+    // そのときは画面全体の高さに合わせる
+    const fitCanvas = () => {
+      const standalone = navigator.standalone || window.matchMedia("(display-mode: standalone)").matches;
+      if (!standalone) { canvas.style.height = ""; return; }
+      const portrait = window.innerHeight >= window.innerWidth;
+      const full = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+      canvas.style.height = Math.max(window.innerHeight, full) + "px";
+    };
+    fitCanvas();
+    const onResize = (wait) => setTimeout(() => { fitCanvas(); sendSafeArea(); }, wait);
+    window.addEventListener("resize", () => onResize(100));
+    window.addEventListener("orientationchange", () => onResize(300));
     const script = document.createElement("script");
-    script.src = "Build/be23df4ab6728b2872ec9f4cda2463d7.loader.js";
+    script.src = "Build/a733d55f75f779e477d70d5354b1b0e0.loader.js";
     script.onerror = () => fail("loader");
     script.onload = () => createUnityInstance(canvas, config, (p) => {
       document.querySelector("#fill").style.width = 100 * p + "%";
     }).then((instance) => {
       loading.style.display = "none";
       game = instance;
+      window.studyRpgGame = instance; // 入力欄（StudyRPG.jslib）から文字を送るのに使う
       sendSafeArea();
       setTimeout(sendSafeArea, 1000); // ゲームの準備が遅れたときのため、もう一度
     }).catch(fail);
