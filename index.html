@@ -40,9 +40,9 @@
     };
     const config = {
       arguments: [],
-      dataUrl: "Build/16e6b110c3280ea77215eb62d4ccfb92.data.unityweb",
+      dataUrl: "Build/8e7355d21d9147cc057755d29feb1a5d.data.unityweb",
       frameworkUrl: "Build/690a7072ad836bd14d2af0f3ef92f2bb.framework.js.unityweb",
-      codeUrl: "Build/44176e24f80f440ab98c410cb835eb3c.wasm.unityweb",
+      codeUrl: "Build/72f24bcd397389c3ef64b44fb28ea5ee.wasm.unityweb",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "DefaultCompany",
       productName: "StudyRPG",
@@ -87,7 +87,7 @@
     // iPhoneはページを覚えておくので、そのままだと古い版が開き、ホーム画面のアイコンを追加し直したくなる
     // （追加し直すと、そのアイコンのデータは消えてしまう）
     const checkUpdate = () => new Promise((done) => {
-      const build = "44176e24f80f440ab98c410cb835eb3c.wasm.unityweb|16e6b110c3280ea77215eb62d4ccfb92.data.unityweb"; // 絵だけ変えたときは data のほうが変わる
+      const build = "72f24bcd397389c3ef64b44fb28ea5ee.wasm.unityweb|8e7355d21d9147cc057755d29feb1a5d.data.unityweb"; // 絵だけ変えたときは data のほうが変わる
       const key = "StudyRPG/updating";
       setTimeout(done, 3000); // 電波が悪いときは待たずに始める
       fetch(location.pathname + "?check=" + Date.now(), { cache: "no-store" })
@@ -106,7 +106,7 @@
         .catch(() => done());
     });
     const script = document.createElement("script");
-    script.src = "Build/18e627abea48c4128a9e41adb0ce43ed.loader.js";
+    script.src = "Build/86528ec8fac4072640e25830fbfde57c.loader.js";
     script.onerror = () => fail("loader");
     script.onload = () => createUnityInstance(canvas, config, (p) => {
       document.querySelector("#fill").style.width = 100 * p + "%";
